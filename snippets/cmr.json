@@ -1,0 +1,126 @@
+{
+    "Card Definition": {
+        "prefix": "defcard",
+        "body": [
+            "defcard \"${1:Card Name}\" do",
+            "  @id ${2:00000000}",
+            "  @doc \"${3:Card effect description.}\"",
+            "",
+            "  on :${4|activate,flip,summon,destroy|} do",
+            "    $0",
+            "  end",
+            "end"
+        ],
+        "description": "Define a new card with effect"
+    },
+    "On Trigger": {
+        "prefix": "on",
+        "body": [
+            "on :${1|activate,flip,summon,normal_summon,special_summon,destroy,sent_to_gy,banish,battle,damage,attack|} do",
+            "  $0",
+            "end"
+        ],
+        "description": "Add a trigger effect"
+    },
+    "During Phase": {
+        "prefix": "during",
+        "body": [
+            "during :${1|main_phase,standby_phase,draw_phase,battle_phase,end_phase|}, controller: :${2|you,opponent|} do",
+            "  $0",
+            "end"
+        ],
+        "description": "Effect during a game phase"
+    },
+    "Target and Destroy": {
+        "prefix": "target-destroy",
+        "body": [
+            "target(${1:1}, :${2|monster,spell,trap,card|}, on: :${3|field,your_field,opponent_field|})",
+            "|> destroy()"
+        ],
+        "description": "Target cards and destroy them"
+    },
+    "Target and Banish": {
+        "prefix": "target-banish",
+        "body": [
+            "target(${1:1}, :${2|monster,spell,trap,card|}, ${3|on: :field,in: :graveyard|})",
+            "|> banish()"
+        ],
+        "description": "Target cards and banish them"
+    },
+    "Draw Cards": {
+        "prefix": "draw",
+        "body": "draw(${1:1})",
+        "description": "Draw cards"
+    },
+    "Discard Cards": {
+        "prefix": "discard",
+        "body": "discard(${1:1})",
+        "description": "Discard cards"
+    },
+    "Cost Block": {
+        "prefix": "cost",
+        "body": [
+            "cost do",
+            "  ${1:pay_lp(${2:1000})}",
+            "end"
+        ],
+        "description": "Define activation cost"
+    },
+    "All Monsters": {
+        "prefix": "all-monsters",
+        "body": "all(:monster, on: :${1|field,your_field,opponent_field|})",
+        "description": "Select all monsters"
+    },
+    "Special Summon": {
+        "prefix": "special-summon",
+        "body": [
+            "target(${1:1}, :monster, in: :${2|graveyard,hand,deck|})",
+            "|> special_summon(to: :${3|your_field,opponent_field|})"
+        ],
+        "description": "Special summon a monster"
+    },
+    "Search Deck": {
+        "prefix": "search",
+        "body": "search(${1:1}, :${2|monster,spell,trap|}, ${3:type: :warrior})",
+        "description": "Search deck for a card"
+    },
+    "Once Per Turn": {
+        "prefix": "opt",
+        "body": "once_per_turn()",
+        "description": "Once per turn restriction"
+    },
+    "Hard Once Per Turn": {
+        "prefix": "hopt",
+        "body": "once_per_turn :hard",
+        "description": "Hard once per turn (card name)"
+    },
+    "Spell Speed": {
+        "prefix": "spell-speed",
+        "body": "spell_speed ${1|1,2,3|}",
+        "description": "Set spell speed"
+    },
+    "Negate Effect": {
+        "prefix": "negate",
+        "body": "negate(:${1|event,event_source|}, until: :${2|end_phase,end_turn|})",
+        "description": "Negate an effect"
+    },
+    "ATK/DEF Buff": {
+        "prefix": "buff",
+        "body": "buff(atk: ${1:500}, def: ${2:500})",
+        "description": "Buff ATK and DEF"
+    },
+    "Pattern Match Trigger": {
+        "prefix": "on-pattern",
+        "body": [
+            "on {:${1|destroy,summon,sent_to_gy|}, ${2|from: :battle,by: :opponent,method: :special|}} do",
+            "  $0",
+            "end"
+        ],
+        "description": "Trigger with pattern matching"
+    },
+    "Guard Condition": {
+        "prefix": "when",
+        "body": "when ${1|atk(:event_source),in?(:hand),count(:graveyard, :monster)|} ${2|>=,<=,==|} ${3:1000}",
+        "description": "Guard condition for trigger"
+    }
+}

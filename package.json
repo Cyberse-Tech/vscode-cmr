@@ -1,0 +1,46 @@
+{
+    "name": "cybermat-rules-dsl",
+    "displayName": "Cybermat Rules DSL",
+    "description": "Syntax highlighting for Cybermat Card Rules (.cmr) files",
+    "version": "0.1.0",
+    "publisher": "maustec",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "cmr",
+                "aliases": [
+                    "Cybermat Rules",
+                    "cmr"
+                ],
+                "extensions": [
+                    ".cmr"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "cmr",
+                "scopeName": "source.cmr",
+                "path": "./syntaxes/cmr.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "cmr",
+                "path": "./snippets/cmr.json"
+            }
+        ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/MausTec/cybermat"
+    },
+    "license": "MIT"
+}

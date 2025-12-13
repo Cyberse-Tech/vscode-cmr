@@ -1,0 +1,314 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Cybermat Rules DSL",
+    "scopeName": "source.cmr",
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#module-attributes"
+        },
+        {
+            "include": "#anonymous-functions"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#triggers"
+        },
+        {
+            "include": "#actions"
+        },
+        {
+            "include": "#modifiers"
+        },
+        {
+            "include": "#targets"
+        },
+        {
+            "include": "#locations"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#atoms"
+        },
+        {
+            "include": "#operators"
+        },
+        {
+            "include": "#punctuation"
+        },
+        {
+            "include": "#variables"
+        }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.number-sign.cmr",
+                    "match": "#.*$"
+                }
+            ]
+        },
+        "anonymous-functions": {
+            "patterns": [
+                {
+                    "name": "meta.function.anonymous.cmr",
+                    "begin": "\\b(fn)\\s+([a-z_][a-zA-Z0-9_]*)\\s*(->)",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.cmr"
+                        },
+                        "2": {
+                            "name": "variable.parameter.cmr"
+                        },
+                        "3": {
+                            "name": "keyword.operator.arrow.cmr"
+                        }
+                    },
+                    "end": "\\b(end)\\b",
+                    "endCaptures": {
+                        "1": {
+                            "name": "keyword.control.cmr"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "$self"
+                        }
+                    ]
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.other.cmr",
+                    "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+                }
+            ]
+        },
+        "module-attributes": {
+            "patterns": [
+                {
+                    "name": "meta.attribute.cmr",
+                    "match": "(@)(id|game|doc)\\b",
+                    "captures": {
+                        "1": {
+                            "name": "punctuation.definition.annotation.cmr"
+                        },
+                        "2": {
+                            "name": "entity.name.tag.cmr"
+                        }
+                    }
+                },
+                {
+                    "name": "string.quoted.triple.cmr",
+                    "begin": "\"\"\"",
+                    "end": "\"\"\"",
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.cmr",
+                            "match": "\\\\."
+                        }
+                    ]
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.definition.cmr",
+                    "match": "\\b(defcard|defmodule)\\b"
+                },
+                {
+                    "name": "keyword.control.cmr",
+                    "match": "\\b(do|end|if|else|cond|case|when|fn|true|false|nil)\\b"
+                },
+                {
+                    "name": "keyword.control.trigger.cmr",
+                    "match": "\\b(on|during|while)\\b"
+                },
+                {
+                    "name": "keyword.other.cmr",
+                    "match": "\\b(cost|with|per|track|except|from|to|in|by|until|name|level|attribute|type|controller|position|includes|method|card_type|this_turn)\\b"
+                }
+            ]
+        },
+        "triggers": {
+            "patterns": [
+                {
+                    "name": "constant.language.trigger.cmr",
+                    "match": ":(activate|flip|summon|normal_summon|special_summon|link_summon|fusion_summon|synchro_summon|xyz_summon|ritual_summon|pendulum_summon|destroy|sent_to_gy|banish|battle|damage|attack|tribute|phase_start|phase_end|chain|resolution|hand_trigger|effect_activation)\\b"
+                },
+                {
+                    "name": "constant.language.phase.cmr",
+                    "match": ":(draw_phase|standby_phase|main_phase|main_phase_1|main_phase_2|battle_phase|end_phase)\\b"
+                }
+            ]
+        },
+        "actions": {
+            "patterns": [
+                {
+                    "name": "support.function.action.cmr",
+                    "match": "\\b(draw|discard|mill|destroy|banish|return|send|shuffle_into_deck|add_to_hand|add_to_hand_or_gy|special_summon|tribute|flip_down|flip_up|change_position|equip|attach|detach|search|excavate|reveal|look_at|negate|buff|debuff|set_atk|set_def|halve_atk|halve_def|double_atk|double_def|gain_lp|pay_lp|lose_lp|inflict|halve_lp|set_counter|add_counter|remove_counter|prevent|cannot_attack|lock_zone|mark|fusion_summon|use_as_fusion_material|overlay_on|extend_fusion_materials)\\b"
+                },
+                {
+                    "name": "support.function.targeting.cmr",
+                    "match": "\\b(target|all|random|top|bottom)\\b"
+                },
+                {
+                    "name": "support.function.utility.cmr",
+                    "match": "\\b(then|then_draw|calculate_atk_boost|link_rating|card_type|name|materials|opponent)\\b"
+                },
+                {
+                    "name": "support.function.predicate.cmr",
+                    "match": "\\b(in\\?|on\\?|face_up\\?|face_down\\?|controls\\?|marked\\?|would_destroy\\?|battled\\?)\\b"
+                }
+            ]
+        },
+        "modifiers": {
+            "patterns": [
+                {
+                    "name": "storage.modifier.cmr",
+                    "match": "\\b(spell_speed|once_per_turn|hard_once_per_turn|cannot_normal_summon|summon_condition|activated_effect|cannot_respond_to|alternate_summon_condition|pendulum_effect|pendulum_scale|link_materials|link_arrows|synchro_materials|xyz_materials|fusion_materials|ritual_spell|tuner|non_tuner|total_level)\\b"
+                }
+            ]
+        },
+        "targets": {
+            "patterns": [
+                {
+                    "name": "constant.language.card-type.cmr",
+                    "match": ":(monster|spell|trap|card|effect_monster|normal_monster|link_monster|xyz_monster|synchro_monster|fusion_monster|pendulum_monster|ritual_monster|spell_or_trap|continuous|quick_play|equip|field|counter|flip|gemini|spirit|toon|tuner|union|tearlaments)\\b"
+                },
+                {
+                    "name": "constant.language.attribute.cmr",
+                    "match": ":(dark|light|earth|water|fire|wind|divine|attribute)\\b"
+                },
+                {
+                    "name": "constant.language.type.cmr",
+                    "match": ":(warrior|spellcaster|fairy|fiend|zombie|machine|aqua|pyro|rock|winged_beast|plant|insect|thunder|dragon|beast|beast_warrior|dinosaur|fish|sea_serpent|reptile|psychic|divine_beast|creator_god|wyrm|cyberse)\\b"
+                },
+                {
+                    "name": "constant.language.special.cmr",
+                    "match": ":(this|self|event|event_source|materials_used|target|effects|destroyed_card|attribute_banished|negated_this_turn)\\b"
+                },
+                {
+                    "name": "constant.language.link-arrow.cmr",
+                    "match": ":(top|bottom|left|right|top_left|top_right|bottom_left|bottom_right)\\b"
+                }
+            ]
+        },
+        "locations": {
+            "patterns": [
+                {
+                    "name": "constant.language.location.cmr",
+                    "match": ":(field|your_field|opponent_field|hand|your_hand|opponent_hand|deck|your_deck|opponent_deck|graveyard|your_graveyard|opponent_graveyard|any_graveyard|banished|your_banished|opponent_banished|extra_deck|your_extra_deck|opponent_extra_deck|effect|from|to)\\b"
+                },
+                {
+                    "name": "constant.language.controller.cmr",
+                    "match": ":(you|opponent|both|any|controller)\\b"
+                },
+                {
+                    "name": "constant.language.position.cmr",
+                    "match": ":(attack|defense|face_up|face_down)\\b"
+                }
+            ]
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "name": "string.quoted.double.cmr",
+                    "begin": "\"",
+                    "end": "\"",
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.cmr",
+                            "match": "\\\\."
+                        }
+                    ]
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.cmr",
+                    "match": "\\b[0-9]+\\b"
+                }
+            ]
+        },
+        "atoms": {
+            "patterns": [
+                {
+                    "name": "constant.other.symbol.cmr",
+                    "match": ":[a-zA-Z_][a-zA-Z0-9_]*"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.pipe.cmr",
+                    "match": "\\|>"
+                },
+                {
+                    "name": "keyword.operator.comparison.cmr",
+                    "match": "(==|!=|<=|>=|<|>)"
+                },
+                {
+                    "name": "keyword.operator.logical.cmr",
+                    "match": "\\b(and|or|not|in\\?)\\b"
+                },
+                {
+                    "name": "keyword.operator.range.cmr",
+                    "match": "\\.\\."
+                },
+                {
+                    "name": "keyword.operator.arrow.cmr",
+                    "match": "->"
+                }
+            ]
+        },
+        "punctuation": {
+            "patterns": [
+                {
+                    "name": "punctuation.separator.comma.cmr",
+                    "match": ","
+                },
+                {
+                    "name": "punctuation.definition.parameters.begin.cmr",
+                    "match": "\\("
+                },
+                {
+                    "name": "punctuation.definition.parameters.end.cmr",
+                    "match": "\\)"
+                },
+                {
+                    "name": "punctuation.section.braces.begin.cmr",
+                    "match": "\\{"
+                },
+                {
+                    "name": "punctuation.section.braces.end.cmr",
+                    "match": "\\}"
+                },
+                {
+                    "name": "punctuation.section.brackets.begin.cmr",
+                    "match": "\\["
+                },
+                {
+                    "name": "punctuation.section.brackets.end.cmr",
+                    "match": "\\]"
+                }
+            ]
+        }
+    }
+}
