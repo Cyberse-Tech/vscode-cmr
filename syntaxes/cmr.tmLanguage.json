@@ -131,15 +131,19 @@
                 },
                 {
                     "name": "keyword.control.cmr",
-                    "match": "\\b(do|end|if|else|cond|case|when|fn|true|false|nil)\\b"
+                    "match": "\\b(do|end|if|else|cond|case|when|fn|true|false|nil|let)\\b"
                 },
                 {
                     "name": "keyword.control.trigger.cmr",
                     "match": "\\b(on|during|while)\\b"
                 },
                 {
+                    "name": "keyword.control.timing.cmr",
+                    "match": "\\b(also|then|causing)\\b"
+                },
+                {
                     "name": "keyword.other.cmr",
-                    "match": "\\b(cost|with|per|track|except|from|to|in|by|until|name|level|attribute|type|controller|position|includes|method|card_type|this_turn)\\b"
+                    "match": "\\b(cost|with|per|track|except|from|to|in|by|until|name|level|attribute|type|controller|position|includes|method|card_type|this_turn|as|where|source|face_up|minimum)\\b"
                 }
             ]
         },
@@ -147,7 +151,7 @@
             "patterns": [
                 {
                     "name": "constant.language.trigger.cmr",
-                    "match": ":(activate|flip|summon|normal_summon|special_summon|link_summon|fusion_summon|synchro_summon|xyz_summon|ritual_summon|pendulum_summon|destroy|sent_to_gy|banish|battle|damage|attack|tribute|phase_start|phase_end|chain|resolution|hand_trigger|effect_activation)\\b"
+                    "match": ":(activate|flip|summon|normal_summon|special_summon|link_summon|fusion_summon|synchro_summon|xyz_summon|ritual_summon|pendulum_summon|destroy|sent_to_gy|banish|battle|damage|attack|attack_declaration|tribute|phase_start|phase_end|chain|resolution|hand_trigger|effect_activation|draw|add_to_hand|return_to_hand|leave_field|card_placed|hand_change)\\b"
                 },
                 {
                     "name": "constant.language.phase.cmr",
@@ -159,7 +163,7 @@
             "patterns": [
                 {
                     "name": "support.function.action.cmr",
-                    "match": "\\b(draw|discard|mill|destroy|banish|return|send|shuffle_into_deck|add_to_hand|add_to_hand_or_gy|special_summon|tribute|flip_down|flip_up|change_position|equip|attach|detach|search|excavate|reveal|look_at|negate|buff|debuff|set_atk|set_def|halve_atk|halve_def|double_atk|double_def|gain_lp|pay_lp|lose_lp|inflict|halve_lp|set_counter|add_counter|remove_counter|prevent|cannot_attack|lock_zone|mark|fusion_summon|use_as_fusion_material|overlay_on|extend_fusion_materials)\\b"
+                    "match": "\\b(draw|discard|mill|destroy|banish|return|send|shuffle_into_deck|add_to_hand|add_to_hand_or_gy|special_summon|tribute|flip_down|flip_up|change_position|equip|attach|detach|search|excavate|reveal|look_at|negate|buff|debuff|set_atk|set_def|halve_atk|halve_def|double_atk|double_def|gain_lp|pay_lp|lose_lp|inflict|halve_lp|set_counter|add_counter|add_counters|remove_counter|remove_counters|prevent|cannot_attack|lock_zone|mark|fusion_summon|use_as_fusion_material|overlay_on|extend_fusion_materials|win_game|place|create_lingering|restrict_attacks)\\b"
                 },
                 {
                     "name": "support.function.targeting.cmr",
@@ -167,11 +171,11 @@
                 },
                 {
                     "name": "support.function.utility.cmr",
-                    "match": "\\b(then|then_draw|calculate_atk_boost|link_rating|card_type|name|materials|opponent)\\b"
+                    "match": "\\b(then_draw|calculate_atk_boost|link_rating|card_type|name|materials|opponent|count|counter_count|attacking_monster|card_ids|name_contains)\\b"
                 },
                 {
                     "name": "support.function.predicate.cmr",
-                    "match": "\\b(in\\?|on\\?|face_up\\?|face_down\\?|controls\\?|marked\\?|would_destroy\\?|battled\\?)\\b"
+                    "match": "\\b(in\\?|on\\?|face_up\\?|face_down\\?|controls\\?|marked\\?|would_destroy\\?|battled\\?|has_counter\\?|can_hold\\?|has_cards)\\b"
                 }
             ]
         },
@@ -179,7 +183,11 @@
             "patterns": [
                 {
                     "name": "storage.modifier.cmr",
-                    "match": "\\b(spell_speed|once_per_turn|hard_once_per_turn|cannot_normal_summon|summon_condition|activated_effect|cannot_respond_to|alternate_summon_condition|pendulum_effect|pendulum_scale|link_materials|link_arrows|synchro_materials|xyz_materials|fusion_materials|ritual_spell|tuner|non_tuner|total_level)\\b"
+                    "match": "\\b(spell_speed|once_per_turn|hard_once_per_turn|cannot_normal_summon|summon_condition|cannot_respond_to|alternate_summon_condition|pendulum_scale|link_materials|link_markers|link_arrows|synchro_materials|xyz_materials|fusion_materials|ritual_spell|tuner|non_tuner|total_level)\\b"
+                },
+                {
+                    "name": "storage.type.effect.cmr",
+                    "match": "\\b(quick_effect|ignition_effect|continuous_effect|pendulum_effect|activated_effect)\\b"
                 }
             ]
         },
@@ -199,7 +207,7 @@
                 },
                 {
                     "name": "constant.language.special.cmr",
-                    "match": ":(this|self|event|event_source|materials_used|target|effects|destroyed_card|attribute_banished|negated_this_turn)\\b"
+                    "match": ":(this|self|event|event_source|materials_used|target|effects|destroyed_card|attribute_banished|negated_this_turn|attack_target|your_monsters|cards_and_effects|spell_counter|end_of_turn)\\b"
                 },
                 {
                     "name": "constant.language.link-arrow.cmr",
@@ -257,8 +265,16 @@
         "operators": {
             "patterns": [
                 {
-                    "name": "keyword.operator.pipe.cmr",
+                    "name": "keyword.operator.pipe.and-if-you-do.cmr",
                     "match": "\\|>"
+                },
+                {
+                    "name": "keyword.operator.pipe.then.cmr",
+                    "match": "~>"
+                },
+                {
+                    "name": "keyword.operator.pipe.and.cmr",
+                    "match": "&>"
                 },
                 {
                     "name": "keyword.operator.comparison.cmr",
@@ -267,6 +283,10 @@
                 {
                     "name": "keyword.operator.logical.cmr",
                     "match": "\\b(and|or|not|in\\?)\\b"
+                },
+                {
+                    "name": "keyword.operator.range-minimum.cmr",
+                    "match": "\\b[0-9]+\\+"
                 },
                 {
                     "name": "keyword.operator.range.cmr",

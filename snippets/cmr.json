@@ -122,5 +122,82 @@
         "prefix": "when",
         "body": "when ${1|atk(:event_source),in?(:hand),count(:graveyard, :monster)|} ${2|>=,<=,==|} ${3:1000}",
         "description": "Guard condition for trigger"
+    },
+    "Quick Effect": {
+        "prefix": "quick-effect",
+        "body": [
+            "quick_effect \"${1:effect_name}\" do",
+            "  once_per_turn",
+            "  ",
+            "  $0",
+            "end"
+        ],
+        "description": "Quick Effect (Spell Speed 2)"
+    },
+    "Ignition Effect": {
+        "prefix": "ignition-effect",
+        "body": [
+            "ignition_effect \"${1:effect_name}\" do",
+            "  once_per_turn",
+            "  ",
+            "  $0",
+            "end"
+        ],
+        "description": "Ignition Effect (Spell Speed 1)"
+    },
+    "Continuous Effect": {
+        "prefix": "continuous-effect",
+        "body": [
+            "continuous_effect do",
+            "  $0",
+            "end"
+        ],
+        "description": "Continuous Effect (always active)"
+    },
+    "Pendulum Effect": {
+        "prefix": "pendulum-effect",
+        "body": [
+            "pendulum_scale ${1:8}",
+            "",
+            "pendulum_effect do",
+            "  once_per_turn",
+            "  ",
+            "  $0",
+            "end"
+        ],
+        "description": "Pendulum Effect with scale"
+    },
+    "Link Materials": {
+        "prefix": "link-materials",
+        "body": [
+            "link_materials [${1:effect_monster}: ${2:2}+]",
+            "link_markers [:${3|top,bottom,left,right,top_left,top_right,bottom_left,bottom_right|}, :${4|top,bottom,left,right,top_left,top_right,bottom_left,bottom_right|}]"
+        ],
+        "description": "Link Monster materials and markers"
+    },
+    "Pipe Then": {
+        "prefix": "then-pipe",
+        "body": "~> ${1:action}()",
+        "description": "Then pipe (~>) - sequential, context flows"
+    },
+    "Pipe And If You Do": {
+        "prefix": "and-if-pipe",
+        "body": "|> ${1:action}()",
+        "description": "And if you do pipe (|>) - dependent, context flows"
+    },
+    "Also Statement": {
+        "prefix": "also",
+        "body": "also ${1:action}()",
+        "description": "Also (independent parallel action)"
+    },
+    "Target With Name": {
+        "prefix": "target-as",
+        "body": "target ${1:1}, :${2|monster,spell,trap,card|}, on: :${3|field,your_field,opponent_field|}, as: :${4:my_target}",
+        "description": "Target with named reference"
+    },
+    "Win Game": {
+        "prefix": "win-game",
+        "body": "win_game()",
+        "description": "Declare victory (alternative win condition)"
     }
 }
